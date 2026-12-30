@@ -3,11 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Animated ASCII Portrait</title>
+  <title>Happy Birthday Mammam</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    #ascii-text-layer {
+      position: fixed;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(14px, 2vw, 24px);
+      line-height: 1.1;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      white-space: pre;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
   <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <!-- ASCII Animated Text -->
+  <pre id="ascii-text-layer"></pre>
 
   <!-- Shown only when no photo is embedded yet -->
   <div id="welcome" hidden>
@@ -21,8 +42,32 @@
   <div id="toast" hidden></div>
 
   <script src="portrait.js"></script>
-  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
+
+  <script>
+    const asciiElement = document.getElementById('ascii-text-layer');
+    const message = "HAPPY BIRTHDAY MAMMAM";
+    const chars = "@#%*+=-:. ";
+
+    function animateAsciiBanner() {
+      let time = Date.now() * 0.004;
+      let topBorder = "";
+      let bottomBorder = "";
+
+      for (let i = 0; i < message.length + 4; i++) {
+        let idx1 = Math.floor((Math.sin(time + i * 0.4) + 1) * 0.5 * (chars.length - 1));
+        let idx2 = Math.floor((Math.cos(time + i * 0.4) + 1) * 0.5 * (chars.length - 1));
+        topBorder += chars[idx1];
+        bottomBorder += chars[idx2];
+      }
+
+      const sideChar = chars[Math.floor((Math.sin(time) + 1) * 0.5 * (chars.length - 2))];
+      asciiElement.textContent = `${topBorder}\n${sideChar} ${message} ${sideChar}\n${bottomBorder}`;
+      requestAnimationFrame(animateAsciiBanner);
+    }
+
+    animateAsciiBanner();
+  </script>
 </body>
 </html>
